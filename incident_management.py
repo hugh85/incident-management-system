@@ -1,5 +1,4 @@
 # A basic incident management system for tracking and resolving incidents.
-
 class Incident:
     def __init__(self, incident_id, description, status='Open', user=None, support_agent=None):
         self.incident_id = incident_id
@@ -14,12 +13,10 @@ class Incident:
     
     def update_priority(self, new_priority):
         self.priority = new_priority
-
 class User:
     def __init__(self, user_id, name):
         self.user_id = user_id
         self.name = name
-
 class SupportAgent(User):
     def __init__(self, user_id, name):
         super().__init__(user_id, name)
@@ -27,19 +24,6 @@ class SupportAgent(User):
 
     def assign_incident(self, incident):
         self.assigned_incidents.append(incident)
-
-class SupportAgentManager:
-    def __init__(self):
-        self.agents = []
-
-    def add_agent(self, agent):
-        self.agents.append(agent)
-
-    def get_agent_by_id(self, agent_id):
-        for agent in self.agents:
-            if agent.user_id == agent_id:
-                return agent
-        return None
 class AssignSupportAgent:
     def __init__(self, agents):
         self.agents = agents
@@ -50,8 +34,7 @@ class AssignSupportAgent:
                 agent.assign_incident(incident)
                 incident.support_agent = agent
                 return True
-        return False
-    
+        return False  
 class CreateIncident:
     def __init__(self):
         self.incidents = []
@@ -92,14 +75,7 @@ def main():
     incident_manager = CreateIncident()
     incident_manager.create_incident("INC-001", "VPN gateway timeout", "Open", User(1, "Alice Johnson"), available_agents[0])
     incident_manager.create_incident("INC-002", "Email queue delay", "Open", User(2, "Bob Williams"), available_agents[1])
-    incident_manager.create_incident("INC-003", "Password reset issue", "Open", User(3, "Charlie Brown"), available_agents[2])
-
-    agent_manager = SupportAgentManager()
-    for agent in available_agents:
-        agent_manager.add_agent(agent)
-
-    # Define current role variable to track whether the user is a User or Support Agent
-    current_role = None
+    incident_manager.create_incident("INC-003", "Password reset issue", "Open", User(3, "Charlie Brown"), None)
 
     # Create a new incident
     def create_new_incident():
@@ -132,7 +108,7 @@ def main():
         print(f"Incident {incident_id} created successfully.")
         return incident
 
-    # Menu to select a role: User or Support Agent
+    # Menu to select a role
     def display_role_selection():
         print()
         print("Select your role:")
@@ -169,124 +145,128 @@ def main():
 
     def init_main_interactions(current_role):
         # Main Loop for user interaction
-            while True:
-                display_options(current_role)
-                option = str(input("Select an option: "))
-    
-                valid_options_user = ['1', '2', '3','exit']
-                valid_options_manager = ['1', '2', '3', '4', '5', 'exit']
-                current_valid_options = valid_options_user if current_role == "User" else valid_options_manager
-    
-                if option not in current_valid_options:
-                    print("Invalid option. Please select a valid option.")
-                    continue
-    
-                if current_role == "User" and option == '1':
+        while True:
+            display_options(current_role)
+            option = str(input("Select an option: "))
+            sentry_list = ['exit', 'Exit', 'EXIT', 'quit', 'Quit', 'QUIT', 'stop', 'Stop', 'STOP']
+            valid_options_user = ['1', '2', '3']
+            valid_options_manager = ['1', '2', '3', '4', '5']
+            current_valid_options = valid_options_user if current_role == "User" else valid_options_manager
+            
+            if option in sentry_list:
+                print("Exiting the incident management system.")
+                break
+
+            if option not in current_valid_options:
+                print("Invalid option. Please select a valid option.")
+                continue
+
+            if current_role == "User":
+                if option == '1':
                     create_new_incident()
-                elif current_role == "User" and option == '2':
+                elif option == '2':
                     init_role_selection()
-                elif current_role == "User" and option == '3' or option.lower() == 'exit':
+                elif option == '3':
                     print("Exiting the incident management system.")
                     break
-                elif current_role == "SupportManager":
-                    if option == '1':
-                        # View open incidents
-                        view_open_incidents = ViewOpenIncidents(incident_manager)
-                        open_incidents = view_open_incidents.get_open_incidents()
-                        if open_incidents:
+            elif current_role == "SupportManager":
+                if option == '1':
+                    # View open incidents
+                    view_open_incidents = ViewOpenIncidents(incident_manager)
+                    open_incidents = view_open_incidents.get_open_incidents()
+                    if open_incidents:
+                        print_thin_rule()
+                        print("Open Incidents:")
+                        print_thin_rule()
+                        for incident in open_incidents:
+                            print(f"Incident ID: {incident.incident_id}, User: {incident.user.name}, Support Agent: {incident.support_agent.name if incident.support_agent else 'Not assigned'}, Description: {incident.description}, Status: {incident.status}")
+                        # Future Enhancement: Add option to view details of a specific incident and update its status or priority.
+                    else:
+                        print("No open incidents.")
+                elif option == '2':
+                    # Assign a support agent to an incident.
+                    view_open_incidents = ViewOpenIncidents(incident_manager)
+                    open_incidents = view_open_incidents.get_open_incidents()
+                    open_incidents = [incident for incident in open_incidents if incident.support_agent is None]
+                    if open_incidents:
+                        print_thin_rule()
+                        print("Unassigned Open Incidents:")
+                        print_thin_rule()
+                        for i, incident in enumerate(open_incidents):
+                            print(f"Option {i + 1}. Incident ID: {incident.incident_id}, Description: {incident.description}")
+                        print()
+                        
+                        while True:
+                            try:
+                                incident_to_assign = int(input("Select an incident via option number to assign a support agent: ")) - 1
+                                if 0 <= incident_to_assign < len(open_incidents):
+                                    break
+                                else:
+                                    print("Invalid incident number. Please try again.")
+                            except ValueError:
+                                print("Invalid input. Please enter a valid number.")
+                        if 0 <= incident_to_assign < len(open_incidents):
                             print_thin_rule()
-                            print("Open Incidents:")
+                            print("Available support agents:")
                             print_thin_rule()
-                            for incident in open_incidents:
-                                print(f"Incident ID: {incident.incident_id}, User: {incident.user.name}, Support Agent: {incident.support_agent.name if incident.support_agent else 'Not assigned'}, Description: {incident.description}, Status: {incident.status}")
-                            # Future Enhancement: Add option to view details of a specific incident and update its status or priority.
-    
-                        else:
-                            print("No open incidents.")
-                    elif option == '2':
-                        # Assign a support agent to an incident.
-                        view_open_incidents = ViewOpenIncidents(incident_manager)
-                        open_incidents = view_open_incidents.get_open_incidents()
-                        open_incidents = [incident for incident in open_incidents if incident.support_agent is None]
-                        if open_incidents:
-                            print_thin_rule()
-                            print("Unassigned Open Incidents:")
-                            print_thin_rule()
-                            for i, incident in enumerate(open_incidents):
-                                print(f"Option {i + 1}. Incident ID: {incident.incident_id}, Description: {incident.description}")
+                            for i, agent in enumerate(available_agents):
+                                print(f"Option {i + 1}. Agent ID: {agent.user_id}, Name: {agent.name}")
                             print()
                             
                             while True:
                                 try:
-                                    incident_to_assign = int(input("Select an incident via option number to assign a support agent: ")) - 1
-                                    if 0 <= incident_to_assign < len(open_incidents):
+                                    agent_to_assign = int(input("Select an agent via option number to assign: ")) - 1
+                                    if 0 <= agent_to_assign < len(available_agents):
                                         break
                                     else:
-                                        print("Invalid incident number. Please try again.")
+                                        print("Invalid agent number. Please try again.")
                                 except ValueError:
                                     print("Invalid input. Please enter a valid number.")
-                            if 0 <= incident_to_assign < len(open_incidents):
-                                print_thin_rule()
-                                print("Available support agents:")
-                                print_thin_rule()
-                                for i, agent in enumerate(available_agents):
-                                    print(f"Option {i + 1}. Agent ID: {agent.user_id}, Name: {agent.name}")
+                            if 0 <= agent_to_assign < len(available_agents):
+                                assign_agent = AssignSupportAgent(available_agents)
+                                assign_agent.assign_incident_to_agent(open_incidents[incident_to_assign], available_agents[agent_to_assign].user_id)
                                 print()
-                                
-                                while True:
-                                    try:
-                                        agent_to_assign = int(input("Select an agent via option number to assign: ")) - 1
-                                        if 0 <= agent_to_assign < len(available_agents):
-                                            break
-                                        else:
-                                            print("Invalid agent number. Please try again.")
-                                    except ValueError:
-                                        print("Invalid input. Please enter a valid number.")
-                                if 0 <= agent_to_assign < len(available_agents):
-                                    assign_agent = AssignSupportAgent(available_agents)
-                                    assign_agent.assign_incident_to_agent(open_incidents[incident_to_assign], available_agents[agent_to_assign].user_id)
-                                    print()
-                                    print("Support agent assigned to incident.")
+                                print("Support agent assigned to incident.")
+                            else:
+                                print("Invalid agent number.")
+                        else:
+                            print("Invalid incident number.")
+                    else:
+                        print("No open incidents to assign a support agent to.")
+                elif option == '3':
+                    # Display a list of open incidents and prompt the user to select one to close.
+                    view_open_incidents = ViewOpenIncidents(incident_manager)
+                    open_incidents = view_open_incidents.get_open_incidents()
+                    if open_incidents:
+                        print_thin_rule()
+                        print("Open Incidents:")
+                        print_thin_rule()
+                        for i, incident in enumerate(open_incidents):
+                            print(f"Option {i + 1}. Incident ID: {incident.incident_id}, Description: {incident.description}")
+                        print()
+    
+                        while True:
+                            try:
+                                incident_to_close = int(input("Select an incident to close: ")) - 1
+                                if 0 <= incident_to_close < len(open_incidents):
+                                    break
                                 else:
-                                    print("Invalid agent number.")
-                            else:
-                                print("Invalid incident number.")
+                                    print("Invalid incident number. Please try again.")
+                            except ValueError:
+                                print("Invalid input. Please enter a valid number.")
+                        if 0 <= incident_to_close < len(open_incidents):
+                            close_incident = CloseIncident()
+                            close_incident.close_incident(open_incidents[incident_to_close])
                         else:
-                            print("No open incidents to assign a support agent to.")
-                    elif option == '3':
-                        # Display a list of open incidents and prompt the user to select one to close.
-                        view_open_incidents = ViewOpenIncidents(incident_manager)
-                        open_incidents = view_open_incidents.get_open_incidents()
-                        if open_incidents:
-                            print_thin_rule()
-                            print("Open Incidents:")
-                            print_thin_rule()
-                            for i, incident in enumerate(open_incidents):
-                                print(f"Option {i + 1}. Incident ID: {incident.incident_id}, Description: {incident.description}")
-                            print()
-        
-                            while True:
-                                try:
-                                    incident_to_close = int(input("Select an incident to close: ")) - 1
-                                    if 0 <= incident_to_close < len(open_incidents):
-                                        break
-                                    else:
-                                        print("Invalid incident number. Please try again.")
-                                except ValueError:
-                                    print("Invalid input. Please enter a valid number.")
-                            if 0 <= incident_to_close < len(open_incidents):
-                                close_incident = CloseIncident()
-                                close_incident.close_incident(open_incidents[incident_to_close])
-                            else:
-                                print("Invalid incident number.")
-                        else:
-                            print("No open incidents to close.")
-                    elif option == '4':
-                            init_role_selection()
-                            break
-                    elif option == '5' or option.lower() == 'exit':
-                            print("Exiting the incident management system.")
-                            break
+                            print("Invalid incident number.")
+                    else:
+                        print("No open incidents to close.")
+                elif option == '4':
+                    init_role_selection()
+                    break
+                elif option == '5':
+                    print("Exiting the incident management system.")
+                    break
     
     def init_role_selection():
         while True:
