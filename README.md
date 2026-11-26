@@ -8,7 +8,7 @@ The system allows users to create, manage, assign and close incidents. It was de
 
 ## Problem Statement
 
-Technical incidents are currently being reported from multiple streams (Email, Phone and In-person).  Incidents are not always assigned to a support agent resulting in delays and operational disruption. E Corp needs a single digital system to improve incident management.
+Technical incidents are currently being reported from multiple streams (Email, Phone and In-person).  Incidents are not always assigned to a support agent resulting in delays and operational disruption.
 
 This application provides a simple solution for managing incidents within a support environment.
 
