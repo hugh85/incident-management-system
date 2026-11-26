@@ -6,6 +6,9 @@ The Incident Management System is a command-line application developed in Python
 
 The system allows users to create, manage, assign and close incidents. It was developed as part of a programming assignment to demonstrate the use of classes, objects, methods and data encapsulation in solving a real-world business problem.
 
+## Compiled Executable
+https://github.com/hugh85/incident-management-system/releases
+
 ## Problem Statement
 
 Technical incidents are currently being reported from multiple streams (Email, Phone and In-person).  Incidents are not always assigned to a support agent resulting in delays and operational disruption.
