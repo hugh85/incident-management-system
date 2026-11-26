@@ -6,14 +6,30 @@ The Incident Management System is a command-line application developed in Python
 
 The system allows users to create, manage, assign and close incidents. It was developed as part of a programming assignment to demonstrate the use of classes, objects, methods and data encapsulation in solving a real-world business problem.
 
-## Compiled Executable
-https://github.com/hugh85/incident-management-system/releases
+## How to run the program
 
-## Problem Statement
+### Option 1: Run the Compiled Executable (Windows)
 
-Technical incidents are currently being reported from multiple streams (Email, Phone and In-person).  Incidents are not always assigned to a support agent resulting in delays and operational disruption.
+A standalone Windows executable (.exe) is available via **GitHub Releases**.
 
-This application provides a simple solution for managing incidents within a support environment.
+1. Navigate to https://github.com/hugh85/incident-management-system/releases.
+2. Under the latest release, expand **Assets** and download `incident_management.exe`.
+3. Double-click `incident_management.exe` to launch the application.
+
+> **Note on Windows Defender:** Windows may display a *"Windows protected your PC"* security prompt. To run the program, click **More info** and then select **Run anyway**.
+
+### Option 2: Run from Source Code (Cross-Platform)
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/hugh85/incident-management-system.git
+   cd incident-management-system
+   ```
+
+3. **Run the application:**
+   ```bash
+   python incident_management.py
+   ```
 
 ## Features
 
@@ -88,10 +104,3 @@ Select agent to assign to incident
 View open incidents
 
 <img width="856" height="131" alt="view_open_incidents" src="https://github.com/user-attachments/assets/bba5d46f-dda0-45dc-8d64-cbeca1ffd036" />
-
-## Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/hugh85/incident-management-system.git
