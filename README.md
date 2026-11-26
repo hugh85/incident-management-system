@@ -46,6 +46,36 @@ Stores support agent details and assigned incidents.
 
 Provides functionality for managing incidents and system operations.
 
+## Screenshots
+
+Start
+
+<img width="622" height="260" alt="start" src="https://github.com/user-attachments/assets/99acee95-24bc-4ddc-b39b-35026c525a6a" />
+
+Options for User role
+
+<img width="483" height="177" alt="user_options" src="https://github.com/user-attachments/assets/72eb3cc0-acfa-4876-86e8-9505d4e78d10" />
+
+Capture Incident
+
+<img width="491" height="221" alt="capture_incident" src="https://github.com/user-attachments/assets/bd3ee69e-5ef2-47e3-9353-a89f941de56f" />
+
+Support Manager Options
+
+<img width="488" height="160" alt="support_manager_options" src="https://github.com/user-attachments/assets/75324d13-df29-4349-8ff8-5850ec752d60" />
+
+View unassigned incidents
+
+<img width="508" height="285" alt="view_unassigned-incidents" src="https://github.com/user-attachments/assets/bd0d013e-ffd1-4ec6-9cdd-b0b2b83bf41d" />
+
+Select agent to assign to incident
+
+<img width="493" height="258" alt="select_agent" src="https://github.com/user-attachments/assets/8de3a4e0-b4be-4546-bab1-e4a00fe5dcc9" />
+
+View open incidents
+
+<img width="856" height="131" alt="view_open_incidents" src="https://github.com/user-attachments/assets/bba5d46f-dda0-45dc-8d64-cbeca1ffd036" />
+
 ## Installation
 
 1. Clone the repository:
